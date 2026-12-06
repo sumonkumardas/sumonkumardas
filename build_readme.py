@@ -12,7 +12,7 @@ def pic(name, alt, width='100%', href=None):
 
 
 def badge(label, color, logo, logo_color='white', href=None):
-    lab = label.replace('-', '--').replace(' ', '_')
+    lab = label.replace('-', '--').replace(' ', '_').replace('#', '%23').replace('&', '%26')
     img = (f'<img src="https://img.shields.io/badge/{lab}-{color}?style=flat-square&logo={logo}'
            f'&logoColor={logo_color}" alt="{label}">')
     return f'<a href="{href}">{img}</a>' if href else img
